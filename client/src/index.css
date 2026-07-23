@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-charcoal font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+  }
+  ::selection {
+    @apply bg-brass/30;
+  }
+  *:focus-visible {
+    outline: 2px solid #B98B4E;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-paper hover:bg-ink-light active:scale-[0.98];
+  }
+  .btn-accent {
+    @apply btn bg-brass text-ink hover:bg-brass-dark hover:text-paper active:scale-[0.98];
+  }
+  .btn-outline {
+    @apply btn border border-ink/20 text-ink hover:border-ink hover:bg-ink/5;
+  }
+  .btn-ghost {
+    @apply btn text-ink hover:bg-ink/5;
+  }
+  .input {
+    @apply w-full rounded-lg border border-ink/15 bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/40 focus:border-brass focus:ring-2 focus:ring-brass/20 outline-none transition;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-charcoal/60;
+  }
+  .card {
+    @apply rounded-card bg-white shadow-card;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-ink/10 bg-ink/[0.03] px-3 py-1 text-xs font-medium text-charcoal/70;
+  }
+  .section-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-brass-dark;
+  }
+  .status-active { @apply bg-success/10 text-success; }
+  .status-pending { @apply bg-warn/10 text-warn; }
+  .status-rejected { @apply bg-danger/10 text-danger; }
+  .status-sold, .status-rented { @apply bg-ink/10 text-ink; }
+  .status-expired { @apply bg-charcoal/10 text-charcoal/60; }
+}
+
+/* Custom scrollbar for a slightly premium feel */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #14291F33; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #14291F55; }

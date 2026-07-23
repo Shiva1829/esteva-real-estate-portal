@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.log
+server/src/uploads/properties/*
+server/src/uploads/avatars/*
+server/src/uploads/brochures/*
+!server/src/uploads/properties/.gitkeep
+!server/src/uploads/avatars/.gitkeep
+!server/src/uploads/brochures/.gitkeep
